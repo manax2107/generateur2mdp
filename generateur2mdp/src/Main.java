@@ -13,7 +13,9 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         String caracteres = "abcdefghijklmnopqrstuvwxyz"
-                + "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                + "0123456789"
+                + "!@#$%&*?-_+=";
         Scanner clavier = new Scanner(System.in);
         SecureRandom hasard = new SecureRandom();
 
