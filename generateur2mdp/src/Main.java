@@ -8,15 +8,20 @@
  * @author manon
  */
 import java.security.SecureRandom;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         String caracteres = "abcdefghijklmnopqrstuvwxyz"
                 + "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        Scanner clavier = new Scanner(System.in);
         SecureRandom hasard = new SecureRandom();
 
+        System.out.print("Longueur : ");
+        int longueur = Integer.parseInt(clavier.nextLine().trim());
+
         StringBuilder motDePasse = new StringBuilder();
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < longueur; i++) {
             motDePasse.append(caracteres.charAt(hasard.nextInt(caracteres.length())));
         }
         System.out.println("Mot de passe : " + motDePasse);
