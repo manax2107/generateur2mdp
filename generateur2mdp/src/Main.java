@@ -18,9 +18,20 @@ public class Main {
                 + "!@#$%&*?-_+=";
         Scanner clavier = new Scanner(System.in);
         SecureRandom hasard = new SecureRandom();
+        int longueur = 0;
 
-        System.out.print("Longueur : ");
-        int longueur = Integer.parseInt(clavier.nextLine().trim());
+        while (longueur < 8 || longueur > 64) {
+            System.out.print("Longueur (8 a 64) : ");
+            try {
+                longueur = Integer.parseInt(clavier.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Entrez un nombre entier.");
+                continue;
+            }
+            if (longueur < 8 || longueur > 64) {
+                System.out.println("La longueur doit etre entre 8 et 64.");
+            }
+        }
 
         StringBuilder motDePasse = new StringBuilder();
         for (int i = 0; i < longueur; i++) {
